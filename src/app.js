@@ -1,5 +1,4 @@
 import { meanVector, splitGenres } from "./model/encoding.js";
-import { initPokemon } from "./pokemon.js";
 
 const WATCHLIST_KEY = "cartaz:watchlist";
 const PAGE_SIZE = 48;
@@ -344,25 +343,6 @@ ui.trainButton.addEventListener("click", () => {
 });
 ui.profileButton.addEventListener("click", () => recommend("profile"));
 ui.titleButton.addEventListener("click", () => recommend("title"));
-
-const screens = {
-  filmes: document.querySelector("#screenMovies"),
-  pokemon: document.querySelector("#screenPokemon"),
-};
-document.querySelector(".screen-switch").addEventListener("click", (event) => {
-  const tab = event.target.closest("[data-screen]");
-  if (!tab) return;
-  for (const [name, panel] of Object.entries(screens)) {
-    panel.hidden = name !== tab.dataset.screen;
-  }
-  for (const button of document.querySelectorAll("[data-screen]")) {
-    const active = button === tab;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
-  }
-  document.title = tab.dataset.screen === "pokemon" ? "Pokémon" : "Cartaz";
-});
-initPokemon();
 
 const catalogResponse = await fetch("/api/titles");
 const catalog = await catalogResponse.json();

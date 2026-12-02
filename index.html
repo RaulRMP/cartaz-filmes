@@ -13,12 +13,6 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <nav class="screen-switch" aria-label="Alternar tela">
-      <button class="screen-tab is-active" type="button" data-screen="filmes" aria-pressed="true">Filmes</button>
-      <button class="screen-tab" type="button" data-screen="pokemon" aria-pressed="false">Pokémon</button>
-    </nav>
-
-    <div id="screenMovies">
     <header class="topbar">
       <div>
         <p class="eyebrow">Sala de recomendação</p>
@@ -81,24 +75,6 @@
         </section>
       </aside>
     </main>
-    </div>
-
-    <div id="screenPokemon" hidden>
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">Time recomendado</p>
-          <h1>Pokémon</h1>
-        </div>
-        <p id="typeCount" class="status">0 de 3 tipos</p>
-      </header>
-      <section class="pokemon-panel">
-        <p class="hint">Escolha 3 tipos. O time de 6 traz um Pokémon de cada um e mais três que cobrem as fraquezas deles.</p>
-        <div id="typePicks" class="type-picks"></div>
-        <button id="buildTeam" class="primary" type="button" disabled>Montar time</button>
-        <p id="teamStatus" class="log">Selecione três tipos para montar o time.</p>
-        <div id="teamGrid" class="team-grid"></div>
-      </section>
-    </div>
 
     <p id="banner" class="banner" hidden></p>
     <script type="module" src="./src/app.js"></script>
