@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartaz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;480;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <nav class="screen-switch" aria-label="Alternar tela">
+      <button class="screen-tab is-active" type="button" data-screen="filmes" aria-pressed="true">Filmes</button>
+      <button class="screen-tab" type="button" data-screen="pokemon" aria-pressed="false">Pokémon</button>
+    </nav>
+
+    <div id="screenMovies">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Sala de recomendação</p>
+        <h1>Cartaz</h1>
+      </div>
+      <p id="modelStatus" class="status">Sem modelo</p>
+    </header>
+
+    <section id="hero" class="hero" aria-live="polite"></section>
+
+    <main class="layout">
+      <section class="catalog-panel">
+        <div class="toolbar">
+          <label class="search">
+            <span>Buscar</span>
+            <input id="search" type="search" placeholder="Nome do título" />
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select id="typeFilter">
+              <option value="">Todos</option>
+              <option value="Movie">Filmes</option>
+              <option value="TV Show">Séries</option>
+            </select>
+          </label>
+          <label>
+            <span>Gênero</span>
+            <select id="genreFilter">
+              <option value="">Todos</option>
+            </select>
+          </label>
+        </div>
+        <div id="catalogGrid" class="grid"></div>
+        <button id="loadMore" class="ghost" type="button">Mostrar mais</button>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Minha lista</h2>
+            <span id="watchCount">0</span>
+          </div>
+          <div id="watchlist" class="watchlist"></div>
+          <button id="trainButton" class="primary" type="button" disabled>Treinar modelo</button>
+          <div class="meter" aria-hidden="true"><span id="progressBar"></span></div>
+          <p id="trainLog" class="log">Marque títulos que você já viu e treine o modelo.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Recomendar</h2>
+          <p id="featured" class="meta">Escolha um título no catálogo.</p>
+          <div class="modes">
+            <button id="profileButton" class="mode" type="button" disabled>Pelo meu perfil</button>
+            <button id="titleButton" class="mode" type="button" disabled>Parecidos com este</button>
+          </div>
+          <p id="resultCaption" class="hint">
+            O LanceDB devolve os 10 títulos mais próximos. O <code>predict</code> reordena só esses 10.
+          </p>
+          <div id="results" class="results"></div>
+        </section>
+      </aside>
+    </main>
+    </div>
+
+    <div id="screenPokemon" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Time recomendado</p>
+          <h1>Pokémon</h1>
+        </div>
+        <p id="typeCount" class="status">0 de 3 tipos</p>
+      </header>
+      <section class="pokemon-panel">
+        <p class="hint">Escolha 3 tipos. O time de 6 traz um Pokémon de cada um e mais três que cobrem as fraquezas deles.</p>
+        <div id="typePicks" class="type-picks"></div>
+        <button id="buildTeam" class="primary" type="button" disabled>Montar time</button>
+        <p id="teamStatus" class="log">Selecione três tipos para montar o time.</p>
+        <div id="teamGrid" class="team-grid"></div>
+      </section>
+    </div>
+
+    <p id="banner" class="banner" hidden></p>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

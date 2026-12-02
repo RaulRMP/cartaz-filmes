@@ -1,0 +1,22 @@
+{
+    "name": "cartaz",
+    "version": "1.0.0",
+    "description": "Recomendação de filmes com TensorFlow.js e LanceDB, e times de Pokémon",
+    "main": "server/index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server/index.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "tensorflow",
+        "recommendation",
+        "lancedb",
+        "pokemon"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@lancedb/lancedb": "^0.42.1"
+    }
+}
