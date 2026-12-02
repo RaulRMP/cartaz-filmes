@@ -33,7 +33,8 @@ if (!tmdbKey) {
   throw new Error("Crie o arquivo .env com TMDB_API_KEY=sua_chave. A chave gratuita sai em https://www.themoviedb.org/settings/api");
 }
 
-const catalog = await loadTmdbCatalog(tmdbKey);
+const tmdbCatalog = await loadTmdbCatalog(tmdbKey);
+const catalog = tmdbCatalog.titles;
 const modelFile = path.join(root, "data", "model.json");
 const sourceFile = path.join(root, "data", "catalog-source.txt");
 const catalogSource = fs.existsSync(sourceFile) ? fs.readFileSync(sourceFile, "utf8").trim() : "";
@@ -122,6 +123,17 @@ async function statusPayload() {
 async function handleApi(request, response, url) {
   if (request.method === "GET" && url.pathname === "/api/titles") {
     sendJson(response, 200, { titles: catalog });
+    return;
+  }
+
+  if (request.method === "GET" && url.pathname === "/api/search") {
+    const query = url.searchParams.get("q")?.trim() || "";
+    if (query.length < 2) {
+      sendJson(response, 200, { titles: [] });
+      return;
+    }
+    const type = url.searchParams.get("type") || "";
+    sendJson(response, 200, { titles: await tmdbCatalog.search(query, type) });
     return;
   }
 

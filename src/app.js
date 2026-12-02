@@ -11,6 +11,7 @@ const state = {
   modelReady: false,
   training: false,
   recommending: false,
+  searchResults: null,
 };
 
 const ui = {
@@ -80,13 +81,12 @@ function showBanner(message) {
 }
 
 function filteredTitles() {
-  const query = ui.search.value.trim().toLocaleLowerCase();
   const type = ui.typeFilter.value;
   const genre = ui.genreFilter.value;
-  return state.titles.filter((title) => {
-    if (type && title.type !== type) return false;
+  const source = state.searchResults || state.titles;
+  return source.filter((title) => {
+    if (!state.searchResults && type && title.type !== type) return false;
     if (genre && !splitGenres(title.listedIn).includes(genre)) return false;
-    if (query && !title.title.toLocaleLowerCase().includes(query)) return false;
     return true;
   });
 }
@@ -122,6 +122,12 @@ function renderHero() {
 function renderCatalog() {
   const titles = filteredTitles();
   const visible = titles.slice(0, state.visible);
+  if (!visible.length) {
+    const query = ui.search.value.trim();
+    ui.grid.innerHTML = `<p class="meta">${query ? "Nenhum título encontrado no TMDB." : "Nenhum título neste filtro."}</p>`;
+    ui.loadMore.hidden = true;
+    return;
+  }
   ui.grid.innerHTML = visible.map((title) => {
     const watched = state.watchlist.includes(title.id);
     return `
@@ -316,13 +322,39 @@ document.body.addEventListener("click", (event) => {
   toggleWatch(button.dataset.watch);
 });
 
+let searchTimer = null;
+
+async function searchCatalog() {
+  const query = ui.search.value.trim();
+  if (query.length < 2) {
+    state.searchResults = null;
+    renderCatalog();
+    return;
+  }
+  const params = new URLSearchParams({ q: query });
+  if (ui.typeFilter.value) params.set("type", ui.typeFilter.value);
+  try {
+    const body = await readJson(await fetch(`/api/search?${params}`));
+    if (ui.search.value.trim() !== query) return;
+    state.searchResults = body.titles || [];
+    for (const title of state.searchResults) {
+      if (!state.titles.some((item) => item.id === title.id)) state.titles.push(title);
+    }
+    renderCatalog();
+  } catch (error) {
+    showBanner(error.message);
+  }
+}
+
 ui.search.addEventListener("input", () => {
   state.visible = PAGE_SIZE;
-  renderCatalog();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(searchCatalog, 300);
 });
 ui.typeFilter.addEventListener("change", () => {
   state.visible = PAGE_SIZE;
-  renderCatalog();
+  if (ui.search.value.trim().length >= 2) searchCatalog();
+  else renderCatalog();
 });
 ui.genreFilter.addEventListener("change", () => {
   state.visible = PAGE_SIZE;
